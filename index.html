@@ -36,7 +36,7 @@
 <script>
 const channels=[
 {name:"SCTV",short:"SCTV",group:"Prioritas",meta:"Surya Citra Televisi",url:"https://www.sctv.co.id/live-streaming",vidio:"https://www.vidio.com/live/204-sctv-tv-stream"},
-{name:"Indosiar",short:"IND",group:"Emtek",meta:"Indosiar",url:"https://www.vidio.com/live",vidio:"https://www.vidio.com/live"},
+{name:"Indosiar",short:"IND",group:"Emtek",meta:"Indosiar",url:"https://www.vidio.com/live",provider:"Vidio — direktori kanal",vidio:"https://www.vidio.com/live"},
 {name:"TVRI Nasional",short:"TVRI",group:"Publik",meta:"Lembaga Penyiaran Publik",url:"https://klik.tvri.go.id"},
 {name:"TVRI World",short:"TVRI W",group:"Publik",meta:"TVRI World",url:"https://klik.tvri.go.id"},
 {name:"Kompas TV",short:"KTV",group:"Berita",meta:"Kompas TV",url:"https://www.kompas.tv/live"},
@@ -48,7 +48,7 @@ const channels=[
 {name:"Trans7",short:"T7",group:"Trans",meta:"Trans7",url:"https://www.trans7.co.id/live-streaming"},
 {name:"iNews",short:"iNEWS",group:"Berita",meta:"iNews",url:"https://www.inews.id/streaming"},
 {name:"RCTI",short:"RCTI",group:"MNC",meta:"RCTI+",url:"https://www.rctiplus.com/tv/rcti"},
-{name:"MNCTV",short:"MNC",group:"MNC",meta:"MNCTV",url:"https://www.vidio.com/live"},
+{name:"MNCTV",short:"MNC",group:"MNC",meta:"MNCTV",url:"https://www.vidio.com/live",provider:"Vidio — direktori kanal"},
 {name:"GTV",short:"GTV",group:"MNC",meta:"GTV",url:"https://www.vidio.com/live"},
 {name:"ANTV",short:"ANTV",group:"Hiburan",meta:"ANTV",url:"https://www.vidio.com/live"},
 {name:"NET.",short:"NET",group:"Hiburan",meta:"NET. Indonesia",url:"https://www.netmedia.co.id/live-streaming"},
@@ -62,7 +62,7 @@ const channels=[
 const $=id=>document.getElementById(id),video=$("video"),placeholder=$("placeholder"),state=$("playerState"),toast=$("toast");let hls=null,active=channels[0];
 function notify(s){toast.textContent=s;toast.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove("show"),2500)}
 function stopPlayer(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute("src");video.load();placeholder.hidden=false}
-function selectChannel(c){active=c;stopPlayer();$("activeLogo").textContent=c.short;$("activeName").textContent=c.name;$("activeMeta").textContent=c.meta+" · "+c.group;$("placeholderTitle").textContent=c.name+" siap ditonton";$("placeholderText").textContent="Pilih “Buka siaran resmi” untuk menonton dari penyedia. Pemutar internal menunggu sumber HLS yang memang diizinkan.";$("officialLink").href=c.url;$("officialLink").textContent="Buka siaran resmi ↗";state.textContent="Sumber resmi: "+c.url;renderChannels($("search").value)}
+function selectChannel(c){active=c;stopPlayer();$("activeLogo").textContent=c.short;$("activeName").textContent=c.name;$("activeMeta").textContent=c.meta+" · "+c.group;$("placeholderTitle").textContent=c.name+" siap ditonton";$("placeholderText").textContent="Buka halaman penyedia untuk memilih siaran. Pemutar internal menunggu sumber HLS yang memang diizinkan.";$("officialLink").href=c.url;$("officialLink").textContent=c.url==="https://www.vidio.com/live"?"Cari kanal di Vidio ↗":"Buka siaran resmi ↗";state.textContent=c.url==="https://www.vidio.com/live"?"Penyedia: Vidio — pilih kanal "+c.name+" pada direktori":"Sumber kanal: "+c.url;renderChannels($("search").value)}
 function renderChannels(query=""){const q=query.trim().toLowerCase(),list=channels.filter(c=>(c.name+" "+c.group+" "+c.meta).toLowerCase().includes(q));$("channelGrid").innerHTML="";if(!list.length){$("channelGrid").innerHTML='<div class="empty">Kanal tidak ditemukan.</div>';return}for(const c of list){const b=document.createElement("button");b.type="button";b.className="channel-card"+(c===active?" active":"");b.innerHTML='<span class="mini-logo"></span><strong></strong><small></small>';b.querySelector(".mini-logo").textContent=c.short;b.querySelector("strong").textContent=c.name;b.querySelector("small").textContent=c.group;b.addEventListener("click",()=>selectChannel(c));$("channelGrid").appendChild(b)}}
 function validHls(raw){try{const u=new URL(raw);return u.protocol==="https:"&&u.pathname.toLowerCase().endsWith(".m3u8")}catch{return false}}
 function playStream(raw){if(!validHls(raw)){notify("Gunakan URL HTTPS dengan path .m3u8");return}stopPlayer();placeholder.hidden=true;state.textContent="Menghubungkan ke sumber HLS…";if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=raw;video.play().catch(()=>notify("Tekan tombol putar untuk memulai"));return}if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:false});hls.loadSource(raw);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{state.textContent="Playlist HLS terbaca";video.play().catch(()=>notify("Tekan tombol putar untuk memulai"))});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){state.textContent="Stream gagal dimuat. Periksa URL, CORS, dan izin sumber.";placeholder.hidden=false;notify("Sumber tidak dapat diputar di browser ini")}});return}state.textContent="Browser tidak mendukung HLS";placeholder.hidden=false;notify("Browser ini tidak mendukung HLS")}
