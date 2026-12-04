@@ -13,7 +13,7 @@ A lightweight, mobile-first directory for watching Indonesian television through
 
 ## Playback status
 
-**The directory links to provider-hosted playback. It does not currently play SCTV or other listed channels directly inside the embedded player.** No provider-approved direct SCTV HLS endpoint or embed/API has been connected or runtime-verified.
+**SCTV in-page integration now loads the broadcaster's own player-only page inside the hub.** The official page is indexed with `player_only=true`, but this environment cannot verify browser framing or actual playback. If SCTV sends anti-framing headers or requires a browser session, the iframe may remain blank; the official-site fallback remains available. No direct SCTV HLS endpoint has been connected.
 
 The HLS player is a technical integration point only. A stream must be supplied by the provider/rightsholder, allow browser playback and CORS, and be tested on the target device.
 
@@ -32,7 +32,7 @@ Open `index.html` in a modern browser. For production, serve it over HTTPS. HLS.
 
 ## Next integration requirements
 
-1. Provider-approved SCTV web integration (official embed/API or authorized HLS endpoint).
+1. Verify the official SCTV player-only iframe on Android Chrome; if framing is blocked, request the broadcaster's approved embed/API or authorized HLS endpoint.
 2. Written approval for any third-party player embedding where required.
 3. Android Chrome playback test using the provider's test stream and CORS configuration.
 4. Authorized Catch Up schedule/API access before adding date/time replay controls.
