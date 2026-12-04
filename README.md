@@ -5,8 +5,8 @@ A lightweight, mobile-first directory for watching Indonesian television through
 ## Current build
 
 - SCTV-first landing experience with a searchable multi-channel directory.
-- Official/provider destinations are opened in a separate browser tab.
-- Current directory entries: SCTV, Indosiar (Vidio live directory), TVRI, Kompas TV, Metro TV, tvOne, Trans TV, Trans7, iNews, RCTI, and NET.
+- Broadcaster/provider destinations are opened in a separate browser tab. Channels without a confirmed individual URL are directed to Vidio's live-channel directory, not represented as a dedicated channel stream.
+- Current directory entries: SCTV, Indosiar, TVRI Nasional/World, Kompas TV, Metro TV, tvOne, CNN Indonesia, CNBC Indonesia, Trans TV, Trans7, iNews, RCTI, MNCTV, GTV, ANTV, NET., Moji, BTV, Garuda TV, Nusantara TV, JakTV, and RTV (22 entries).
 - HLS.js / native HLS test player for HTTPS `.m3u8` sources supplied by the rights holder or an authorized provider.
 - URL validation requires HTTPS and a `.m3u8` path.
 - Responsive layout and low-dependency UI intended for Android browsers.
