@@ -35,18 +35,30 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 const channels=[
-{name:"SCTV",short:"SCTV",group:"Emtek",meta:"Surya Citra Televisi",url:"https://www.sctv.co.id/live-streaming",vidio:"https://www.vidio.com/live/204-sctv-tv-stream"},
+{name:"SCTV",short:"SCTV",group:"Prioritas",meta:"Surya Citra Televisi",url:"https://www.sctv.co.id/live-streaming",vidio:"https://www.vidio.com/live/204-sctv-tv-stream"},
 {name:"Indosiar",short:"IND",group:"Emtek",meta:"Indosiar",url:"https://www.vidio.com/live",vidio:"https://www.vidio.com/live"},
 {name:"TVRI Nasional",short:"TVRI",group:"Publik",meta:"Lembaga Penyiaran Publik",url:"https://klik.tvri.go.id"},
+{name:"TVRI World",short:"TVRI W",group:"Publik",meta:"TVRI World",url:"https://klik.tvri.go.id"},
 {name:"Kompas TV",short:"KTV",group:"Berita",meta:"Kompas TV",url:"https://www.kompas.tv/live"},
 {name:"Metro TV",short:"METRO",group:"Berita",meta:"Metro TV",url:"https://www.metrotvnews.com/live"},
 {name:"tvOne",short:"tvOne",group:"Berita",meta:"tvOne News",url:"https://www.tvonenews.com/live"},
+{name:"CNN Indonesia",short:"CNN",group:"Berita",meta:"CNN Indonesia",url:"https://www.transtv.co.id/live/cnn"},
+{name:"CNBC Indonesia",short:"CNBC",group:"Berita",meta:"CNBC Indonesia",url:"https://www.transtv.co.id/live/cnbc"},
 {name:"Trans TV",short:"TRANS",group:"Trans",meta:"Trans TV",url:"https://www.transtv.co.id/live"},
 {name:"Trans7",short:"T7",group:"Trans",meta:"Trans7",url:"https://www.trans7.co.id/live-streaming"},
 {name:"iNews",short:"iNEWS",group:"Berita",meta:"iNews",url:"https://www.inews.id/streaming"},
 {name:"RCTI",short:"RCTI",group:"MNC",meta:"RCTI+",url:"https://www.rctiplus.com/tv/rcti"},
-{name:"NET.",short:"NET",group:"Hiburan",meta:"NET. Indonesia",url:"https://www.netmedia.co.id/live-streaming"}
-];
+{name:"MNCTV",short:"MNC",group:"MNC",meta:"MNCTV",url:"https://www.vidio.com/live"},
+{name:"GTV",short:"GTV",group:"MNC",meta:"GTV",url:"https://www.vidio.com/live"},
+{name:"ANTV",short:"ANTV",group:"Hiburan",meta:"ANTV",url:"https://www.vidio.com/live"},
+{name:"NET.",short:"NET",group:"Hiburan",meta:"NET. Indonesia",url:"https://www.netmedia.co.id/live-streaming"},
+{name:"Moji",short:"MOJI",group:"Hiburan",meta:"Moji",url:"https://www.vidio.com/live"},
+{name:"BTV",short:"BTV",group:"Berita",meta:"BTV / BeritaSatu",url:"https://www.vidio.com/live"},
+{name:"Garuda TV",short:"GARUDA",group:"Berita",meta:"Garuda TV",url:"https://www.vidio.com/live"},
+{name:"Nusantara TV",short:"NTV",group:"Berita",meta:"Nusantara TV",url:"https://www.vidio.com/live"},
+{name:"JakTV",short:"JAKTV",group:"Lokal",meta:"JakTV",url:"https://www.vidio.com/live"},
+{name:"RTV",short:"RTV",group:"Hiburan",meta:"Rajawali Televisi",url:"https://www.vidio.com/live"}
+]
 const $=id=>document.getElementById(id),video=$("video"),placeholder=$("placeholder"),state=$("playerState"),toast=$("toast");let hls=null,active=channels[0];
 function notify(s){toast.textContent=s;toast.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove("show"),2500)}
 function stopPlayer(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute("src");video.load();placeholder.hidden=false}
