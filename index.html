@@ -58,7 +58,7 @@ const channels=[
 {name:"Nusantara TV",short:"NTV",group:"Berita",meta:"Nusantara TV",url:"https://www.vidio.com/live"},
 {name:"JakTV",short:"JAKTV",group:"Lokal",meta:"JakTV",url:"https://www.vidio.com/live"},
 {name:"RTV",short:"RTV",group:"Hiburan",meta:"Rajawali Televisi",url:"https://www.vidio.com/live"}
-]
+];
 const $=id=>document.getElementById(id),video=$("video"),placeholder=$("placeholder"),state=$("playerState"),toast=$("toast");let hls=null,active=channels[0];
 function notify(s){toast.textContent=s;toast.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove("show"),2500)}
 function stopPlayer(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute("src");video.load();placeholder.hidden=false}
