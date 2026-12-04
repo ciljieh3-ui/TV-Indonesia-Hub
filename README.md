@@ -1,33 +1,42 @@
 # TV Indonesia Hub
 
-SCTV-first personal TV web hub.
+A lightweight, mobile-first directory for watching Indonesian television through broadcaster and platform destinations.
 
-## Current implementation
+## Current build
 
-- Responsive dark interface designed for Android and desktop.
-- SCTV is the first channel in the interface.
-- Official SCTV and Vidio destinations are linked as provider-hosted playback options.
-- HTML5/HLS.js player can test an HTTPS HLS URL supplied by the project owner, where that source is authorized for web playback and permits browser access (CORS).
-- No private stream discovery, token extraction, cookie reuse, DRM circumvention, or access-control bypass is implemented.
+- SCTV-first landing experience with a searchable multi-channel directory.
+- Official/provider destinations are opened in a separate browser tab.
+- Current directory entries: SCTV, Indosiar (Vidio live directory), TVRI, Kompas TV, Metro TV, tvOne, Trans TV, Trans7, iNews, RCTI, and NET.
+- HLS.js / native HLS test player for HTTPS `.m3u8` sources supplied by the rights holder or an authorized provider.
+- URL validation requires HTTPS and a `.m3u8` path.
+- Responsive layout and low-dependency UI intended for Android browsers.
 
-## SCTV integration status
+## Playback status
 
-The public official SCTV live page is available at https://www.sctv.co.id/live-streaming. A public, verified direct HLS endpoint or supported third-party embed/API has not yet been established. The website therefore does not claim that SCTV is already playing inside its own player.
+**The directory links to provider-hosted playback. It does not currently play SCTV or other listed channels directly inside the embedded player.** No provider-approved direct SCTV HLS endpoint or embed/API has been connected or runtime-verified.
 
-Vidio's current published terms state that embedding Vidio content on another website or app requires prior written approval. Use the Vidio-hosted page unless the required integration permission/access is provided: https://support.vidio.com/support/solutions/articles/43000689191-syarat-ketentuan-vidio
+The HLS player is a technical integration point only. A stream must be supplied by the provider/rightsholder, allow browser playback and CORS, and be tested on the target device.
 
-Vidio documents Catch Up support for SCTV, but the available replay schedule and playback are controlled by the provider: https://support.vidio.com/support/solutions/articles/43000703205-bagaimana-cara-menonton-tayangan-ulang-livestreaming-atau-catch-up-
+## Catch-up / replay
+
+Vidio documents Catch Up availability for SCTV and other selected channels. Users must choose the program/time on Vidio. This project does not yet have an authorized replay schedule API or embedded replay playback.
+
+- SCTV on Vidio: https://www.vidio.com/live/204-sctv-tv-stream
+- Vidio Catch Up guide: https://support.vidio.com/support/solutions/articles/43000703205-bagaimana-cara-menonton-tayangan-ulang-livestreaming-atau-catch-up-
+
+Vidio's published terms require prior written approval for embedding its content on another website or app. Until that approval and integration method are provided, the project links to Vidio rather than embedding or extracting its player.
 
 ## Run
 
-Open `index.html` in a modern browser. For production, serve it over HTTPS. The HLS.js library is loaded from jsDelivr.
+Open `index.html` in a modern browser. For production, serve it over HTTPS. HLS.js is loaded from jsDelivr.
 
-## Next steps
+## Next integration requirements
 
-1. Obtain the provider-approved SCTV web integration method (official embed/API or an authorized HLS source with required CORS settings).
-2. Test playback on Android Chrome and desktop browsers.
-3. Add the provider's authorized replay schedule/API and date/time selection.
-4. Add further channels only after their sources and playback rights are confirmed.
+1. Provider-approved SCTV web integration (official embed/API or authorized HLS endpoint).
+2. Written approval for any third-party player embedding where required.
+3. Android Chrome playback test using the provider's test stream and CORS configuration.
+4. Authorized Catch Up schedule/API access before adding date/time replay controls.
+5. Confirm each additional channel's official endpoint and access conditions before claiming in-page playback.
 
 ## Design credit
 
